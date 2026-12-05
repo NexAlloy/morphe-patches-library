@@ -1,3 +1,45 @@
+## [2.3.3](https://github.com/MorpheApp/morphe-patches-library/compare/v2.3.2...v2.3.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* Update patcher and smali dependency ([d4adbb6](https://github.com/MorpheApp/morphe-patches-library/commit/d4adbb6c55dd232dc9e51de2d511d9b88cc55f57))
+
+## [2.3.3-dev.1](https://github.com/MorpheApp/morphe-patches-library/compare/v2.3.2...v2.3.3-dev.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* Update patcher and smali dependency ([d4adbb6](https://github.com/MorpheApp/morphe-patches-library/commit/d4adbb6c55dd232dc9e51de2d511d9b88cc55f57))
+
+## [2.3.2](https://github.com/MorpheApp/morphe-patches-library/compare/v2.3.1...v2.3.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* Update to Patcher 2.8.0 ([fb00ecc](https://github.com/MorpheApp/morphe-patches-library/commit/fb00ecc5ad435bb84aee8c8581019e1d97be8ce9))
+
+## [2.3.2-dev.1](https://github.com/MorpheApp/morphe-patches-library/compare/v2.3.1...v2.3.2-dev.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* Update to Patcher 2.8.0 ([fb00ecc](https://github.com/MorpheApp/morphe-patches-library/commit/fb00ecc5ad435bb84aee8c8581019e1d97be8ce9))
+
+## [2.3.1](https://github.com/MorpheApp/morphe-patches-library/compare/v2.3.0...v2.3.1) (2026-11-26)
+
+
+### Bug Fixes
+
+* Update Patcher dependency ([430bd0d](https://github.com/MorpheApp/morphe-patches-library/commit/430bd0d3cc7ee12121693148a5af20ac6f58fb2f))
+
+## [2.3.1-dev.1](https://github.com/MorpheApp/morphe-patches-library/compare/v2.3.0...v2.3.1-dev.1) (2026-11-26)
+
+
+### Bug Fixes
+
+* Update Patcher dependency ([430bd0d](https://github.com/MorpheApp/morphe-patches-library/commit/430bd0d3cc7ee12121693148a5af20ac6f58fb2f))
+
 # [2.3.0](https://github.com/MorpheApp/morphe-patches-library/compare/v2.2.0...v2.3.0) (2026-11-21)
 
 
