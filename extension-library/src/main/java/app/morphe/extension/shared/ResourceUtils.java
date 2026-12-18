@@ -71,6 +71,15 @@ public class ResourceUtils {
                         type == null ? null : type.type,
                         fallbackPackageName);
                 if (result != 0) return result;
+
+                // Custom change: file-based Android resources cannot contain dots or hyphens.
+                String sanitizedName = name.replace('-', '_').replace('.', '_');
+                if (!sanitizedName.equals(name)) {
+                    result = context.getResources().getIdentifier(sanitizedName,
+                            type == null ? null : type.type,
+                            fallbackPackageName);
+                    if (result != 0) return result;
+                }
             }
             return context.getResources().getIdentifier(name,
                     type == null ? null : type.type,
