@@ -24,9 +24,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -89,13 +91,13 @@ public abstract class Setting<T> {
     }
 
     /**
-     * Availability based on an enum parent setting not being set to a value.
+     * Availability based on a parent setting not being set to a value.
      */
-    public static <T extends Enum<?>> Availability parentNot(EnumSetting<T> parent, T value) {
+    public static <T> Availability parentNot(Setting<T> parent, T value) {
         return new Availability() {
             @Override
             public boolean isAvailable() {
-                return parent.get() != value;
+                return !parent.get().equals(value);
             }
 
             @Override
@@ -149,12 +151,48 @@ public abstract class Setting<T> {
      * Availability based on all provided availabilities being satisfied.
      */
     public static Availability parentsAll(Availability... availabilities) {
-        return () -> {
-            for (Availability availability : availabilities) {
-                if (!availability.isAvailable()) return false;
+        return new Availability() {
+            @Override
+            public boolean isAvailable() {
+                for (Availability availability : availabilities) {
+                    if (!availability.isAvailable()) return false;
+                }
+                return true;
             }
-            return true;
+
+            @Override
+            public List<Setting<?>> getParentSettings() {
+                return getParentSettingsOf(availabilities);
+            }
         };
+    }
+
+    /**
+     * Availability based on any provided availability being satisfied.
+     */
+    public static Availability parentsAny(Availability... availabilities) {
+        return new Availability() {
+            @Override
+            public boolean isAvailable() {
+                for (Availability availability : availabilities) {
+                    if (availability.isAvailable()) return true;
+                }
+                return false;
+            }
+
+            @Override
+            public List<Setting<?>> getParentSettings() {
+                return getParentSettingsOf(availabilities);
+            }
+        };
+    }
+
+    private static List<Setting<?>> getParentSettingsOf(Availability... availabilities) {
+        Set<Setting<?>> parents = new LinkedHashSet<>();
+        for (Availability availability : availabilities) {
+            parents.addAll(availability.getParentSettings());
+        }
+        return List.copyOf(parents);
     }
 
     /**
