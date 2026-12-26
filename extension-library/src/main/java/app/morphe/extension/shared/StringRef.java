@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.res.Configuration;
 import android.os.Build;
 import android.util.JsonReader;
+import android.util.JsonToken;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -40,7 +41,7 @@ public class StringRef {
     }
 
     /**
-     * Where the patches put the translated strings, a JSON object for each locale.
+     * NexAlloy stores each locale as a JSON array in the order of keys.json.
      * The strings of the default language are string resources.
      */
     private static final String TRANSLATIONS_DIR = "morphe/strings/";
@@ -102,14 +103,16 @@ public class StringRef {
 
         final long start = System.nanoTime();
         Map<String, String> strings = new HashMap<>();
-        try (JsonReader reader = new JsonReader(new BufferedReader(new InputStreamReader(
-                context.getAssets().open(TRANSLATIONS_DIR + name + ".json"), StandardCharsets.UTF_8), 32768))) {
-            reader.beginObject();
+        try (JsonReader keys = openStrings(context, "keys");
+             JsonReader reader = openStrings(context, name)) {
+            keys.beginArray();
+            reader.beginArray();
             while (reader.hasNext()) {
-                // A later string of the same name replaces the earlier one.
-                strings.put(reader.nextName(), reader.nextString());
+                String key = keys.nextString();
+                if (reader.peek() == JsonToken.NULL) reader.nextNull();
+                else strings.put(key, reader.nextString());
             }
-            reader.endObject();
+            reader.endArray();
         } catch (IOException | RuntimeException ex) {
             Logger.printException(() -> "Could not read translations: " + name, ex);
             return Collections.emptyMap();
@@ -118,6 +121,11 @@ public class StringRef {
         final long millis = (System.nanoTime() - start) / 1_000_000;
         Logger.printInfo(() -> "Loaded " + strings.size() + " translations of " + name + " in " + millis + "ms");
         return strings;
+    }
+
+    private static JsonReader openStrings(Context context, String name) throws IOException {
+        return new JsonReader(new BufferedReader(new InputStreamReader(
+                context.getAssets().open(TRANSLATIONS_DIR + name + ".json"), StandardCharsets.UTF_8), 32768));
     }
 
     // must use a thread safe map, as this class is used both on and off the main thread
